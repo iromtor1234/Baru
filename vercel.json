@@ -1,8 +1,0 @@
-{
-  "headers": [
-    {
-      "source": "/(.*)\\.(css|js|mp4|png|svg)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
-    }
-  ]
-}
