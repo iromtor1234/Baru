@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="cssbh" aria-hidden="true"></div>
+<header id="acct"></header>
+<main class="wrap">
+<p id="demo" class="banner" hidden>Preview mode: this page isn’t connected to a server, so accounts are demo-only. Try demo_admin or demo_vip with the password demo1234.</p>
+
+<section id="v-auth" hidden>
+<div class="abox">
+  <button type="button" id="a-close" class="ghost small" hidden aria-label="Close">✕</button>
+  <h1>Welcome to Radar</h1>
+  <p class="lead">Sign in or create an account to unlock the toolkit.</p>
+  <div class="tabs">
+    <button type="button" class="tab" data-m="login" aria-selected="true">Sign in</button>
+    <button type="button" class="tab" data-m="register" aria-selected="false">Create account</button>
+  </div>
+  <form id="af" class="panel col">
+    <input id="a-user" type="text" placeholder="Username" maxlength="20" required autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="Username">
+    <input id="a-pass" type="password" placeholder="Password" maxlength="128" required autocomplete="current-password" aria-label="Password">
+    <button type="submit" id="a-go">Sign in</button>
+  </form>
+  <p id="a-status" class="status" role="status"></p>
+  <button type="button" id="a-guest" class="ghost">Browse as guest</button>
+</div>
+</section>
+
+<section id="v-password" hidden>
+  <h1>Set a new password</h1>
+  <p class="lead">This account still has its starter password. Choose a new one to continue.</p>
+  <form id="pf" class="panel col">
+    <input id="pw-cur" type="password" placeholder="Current password" maxlength="128" required autocomplete="current-password" aria-label="Current password">
+    <input id="pw-new" type="password" placeholder="New password (8+ characters, a letter and a number)" maxlength="128" required autocomplete="new-password" aria-label="New password">
+    <button type="submit">Save password</button>
+  </form>
+  <p id="pw-status" class="status" role="status"></p>
+</section>
+
+<section id="v-home" class="hero" hidden>
+  <h1>Every OSINT tool, one place to start</h1>
+  <p class="typed">Looking up <span id="typed"></span><i class="caret"></i></p>
+  <p class="lead">Radar is a toolkit for researching what’s publicly visible online. Look up a username, an email address or phone number, a face, or the location of a photo without juggling tabs.</p>
+  <p class="note">Create a free account for the basic tools, or ask an admin for VIP to unlock the full toolkit.</p>
+  <p class="note">Use these tools on yourself, or with a legitimate reason and the consent of the people involved.</p>
+  <div class="stats"><div><b data-n="32" id="stat-tools">0</b><span>tools</span></div><div><b data-n="100">0</b><span>sites per scan</span></div></div>
+  <a class="btn" href="#tools">Open tools</a>
+</section>
+
+<section id="v-tools" hidden>
+  <h1>Tools</h1>
+  <p class="lead">Choose a plan to see its tools.</p>
+  <div class="tiers">
+    <a class="tier free" href="#free"><span class="tbadge">Free</span><h2 id="t-free-n"></h2><p>Basic tools, included with every account.</p></a>
+    <a class="tier vip" id="tier-vip" href="#vip"><span class="tbadge">VIP</span><h2 id="t-vip-n"></h2><p>The complete toolkit. <b id="t-vip-tag"></b></p></a>
+  </div>
+</section>
+
+<section id="v-list" hidden>
+  <a class="back" href="#tools">Plans</a>
+  <h1 id="l-title"></h1>
+  <p id="l-lead" class="lead"></p>
+  <div id="lgrid"></div>
+</section>
+
+<section id="v-tool" hidden>
+  <div id="tool-head"></div>
+  <div id="tool-form"></div>
+  <p id="tool-status" class="status" role="status"></p>
+  <div id="tool-out" class="out"></div>
+</section>
+
+<section id="v-results" hidden>
+  <h1 id="r-title">Scanning…</h1>
+  <div class="statusrow"><div id="spinner" class="spinner" aria-hidden="true"></div><p id="r-status" class="status" role="status"></p></div>
+  <div class="tabs" id="r-tabs" hidden><button type="button" class="rtab" data-v="cards" aria-selected="true">Cards</button><button type="button" class="rtab" data-v="term" aria-selected="false">Console</button></div>
+  <div id="grid" class="grid" aria-live="polite"></div>
+  <div id="r-term" hidden></div>
+  <p><a class="back" href="#t-trace">Trace another username</a></p>
+</section>
+
+<section id="v-admin" hidden>
+  <h1>Admin</h1>
+  <p class="lead">All accounts. Change a role and press Save. VIP can have an expiry in days. Find one account fast with the search button in the bottom bar.</p>
+  <p id="ad-status" class="status" role="status"></p>
+  <div id="ulist" class="ulist"></div>
+  <h2 class="sub">Recent admin actions</h2>
+  <ul id="audit" class="audit"></ul>
+</section>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <input id="s-q" type="text" placeholder="Search by user ID or username" maxlength="40" aria-label="Search users" autocapitalize="none" spellcheck="false">
+  <div id="s-out"></div>
+</div>
+
+<nav aria-label="Main"><div class="bar">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Tools</a>
+  <a href="#admin" id="n-admin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Admin</a>
+  <button type="button" id="n-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+  <button type="button" id="n-credit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.01"/></svg>Credit</button>
+</div></nav>
+
+<div id="modal" class="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-t">
+    <h2 id="m-t"></h2><p id="m-b"></p><div id="m-act"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/bg.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

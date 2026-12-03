@@ -1,0 +1,323 @@
+[
+{
+"id": "linkmap",
+"n": "Link Mapper",
+"d": "Draws a map of how a domain, its hostnames and IP addresses connect.",
+"cat": "Frameworks",
+"tier": "vip",
+"k": "run",
+"in": "domain",
+"how": "A diagram of the domain, its hosts and the IP addresses they use."
+},
+{
+"id": "autorecon",
+"n": "Auto Recon",
+"d": "One-click report on a domain from several public sources.",
+"cat": "Frameworks",
+"tier": "vip",
+"k": "run",
+"in": "domain",
+"how": "A combined report: registration, DNS, hostnames, server exposure and archive history."
+},
+{
+"id": "console",
+"n": "Recon Console",
+"d": "Run recon modules one at a time from a console-style panel.",
+"cat": "Frameworks",
+"tier": "vip",
+"k": "run",
+"in": "console",
+"how": "The module’s output appears below the form."
+},
+{
+"id": "atlas",
+"n": "Resource Atlas",
+"d": "A directory of hundreds of free OSINT resources, organized by topic.",
+"cat": "Frameworks",
+"tier": "vip",
+"k": "go",
+"in": "none",
+"how": "A browsable tree of resources opens in a new tab."
+},
+{
+"id": "devradar",
+"n": "Device Radar",
+"d": "Shows open ports, services and known weaknesses of an internet-facing IP address.",
+"cat": "Domain & network",
+"tier": "vip",
+"k": "run",
+"in": "ip",
+"how": "Open ports, hostnames, software and known vulnerabilities, plus the address owner and location."
+},
+{
+"id": "assetscan",
+"n": "Asset Scanner",
+"d": "Looks up scan records for the services and network owner behind an IP address.",
+"cat": "Domain & network",
+"tier": "vip",
+"k": "run",
+"in": "ip",
+"how": "Services seen on the address and the network that owns it."
+},
+{
+"id": "hostharvest",
+"n": "Host Harvester",
+"d": "Collects hostnames and subdomains of a domain from public certificate logs.",
+"cat": "Domain & network",
+"tier": "vip",
+"k": "run",
+"in": "domain",
+"how": "A list of every hostname found for the domain."
+},
+{
+"id": "surface",
+"n": "Surface Mapper",
+"d": "Maps a domain’s external footprint: hostnames grouped by the IP addresses they use.",
+"cat": "Domain & network",
+"tier": "vip",
+"k": "run",
+"in": "domain",
+"how": "IP addresses and the hostnames that sit on each one."
+},
+{
+"id": "whois",
+"n": "Domain Lookup",
+"d": "Registration details and DNS records for a domain.",
+"cat": "Domain & network",
+"tier": "free",
+"k": "run",
+"in": "domain",
+"how": "Registrar, dates, name servers and A, AAAA, MX, NS and TXT records."
+},
+{
+"id": "techprofile",
+"n": "Tech Profiler",
+"d": "Reveals the technologies, frameworks and plugins behind a website.",
+"cat": "Domain & network",
+"tier": "vip",
+"k": "run",
+"in": "domain",
+"how": "Detected technologies grouped by type."
+},
+{
+"id": "threat",
+"n": "Threat Check",
+"d": "Checks a domain, IP address or URL against malware and reputation databases.",
+"cat": "Domain & network",
+"tier": "vip",
+"k": "run",
+"in": "text",
+"how": "Detection counts and a reputation score."
+},
+{
+"id": "socialhunt",
+"n": "Social Hunter",
+"d": "Hunts a username across more than 400 social sites.",
+"cat": "People & usernames",
+"tier": "vip",
+"k": "run",
+"in": "user",
+"how": "Profile links for every site where the username exists."
+},
+{
+"id": "trace",
+"n": "Handle Tracer",
+"d": "Builds a list of real profiles for a username from thousands of sites.",
+"cat": "People & usernames",
+"tier": "vip",
+"k": "trace",
+"in": "user",
+"how": "A new tab lists only profiles that exist, marked ✅."
+},
+{
+"id": "emailprint",
+"n": "Email Footprint",
+"d": "Shows which of 120+ services have an account for an email address.",
+"cat": "People & usernames",
+"tier": "vip",
+"k": "run",
+"in": "email",
+"how": "The services where this address is registered. Use it on your own address or with permission."
+},
+{
+"id": "breach",
+"n": "Breach Check",
+"d": "Checks whether an email address appears in known data breaches.",
+"cat": "People & usernames",
+"tier": "vip",
+"k": "run",
+"in": "email",
+"how": "Each breach, its date and what kind of data leaked."
+},
+{
+"id": "mailfinder",
+"n": "Company Mail Finder",
+"d": "Finds professional email addresses linked to a company domain.",
+"cat": "People & usernames",
+"tier": "vip",
+"k": "run",
+"in": "domain",
+"how": "Addresses with the person’s name, role and a confidence score."
+},
+{
+"id": "contact",
+"n": "Contact Scout",
+"d": "Checks what is publicly linked to an email address or phone number.",
+"cat": "People & usernames",
+"tier": "vip",
+"k": "go",
+"in": "text",
+"how": "The lookup page opens in a new tab; paste your entry into its search box."
+},
+{
+"id": "namesweep",
+"n": "Name Sweep",
+"d": "Checks one username across hundreds of platforms.",
+"cat": "People & usernames",
+"tier": "vip",
+"k": "go",
+"in": "user",
+"how": "The results page opens in a new tab."
+},
+{
+"id": "posts",
+"n": "Post Digger",
+"d": "Searches public posts for a keyword or account.",
+"cat": "Social media",
+"tier": "vip",
+"k": "go",
+"in": "text",
+"how": "Matching public posts open in a new tab."
+},
+{
+"id": "mentions",
+"n": "Mention Monitor",
+"d": "Watches public posts and mentions of a term across social networks.",
+"cat": "Social media",
+"tier": "vip",
+"k": "go",
+"in": "text",
+"how": "Recent mentions open in a new tab."
+},
+{
+"id": "profile",
+"n": "Profile Viewer",
+"d": "Opens a public social profile by username to review its bio and posts.",
+"cat": "Social media",
+"tier": "vip",
+"k": "go",
+"in": "user",
+"how": "The profile page opens in a new tab."
+},
+{
+"id": "toolkit",
+"n": "Search Toolkit",
+"d": "A set of custom search forms for digging through social platforms.",
+"cat": "Social media",
+"tier": "vip",
+"k": "go",
+"in": "none",
+"how": "The toolkit opens in a new tab."
+},
+{
+"id": "satellite",
+"n": "Satellite View",
+"d": "Opens high-resolution satellite imagery for a pair of coordinates.",
+"cat": "Geo & images",
+"tier": "vip",
+"k": "go",
+"in": "coords",
+"how": "Satellite imagery for the spot opens in a new tab."
+},
+{
+"id": "sun",
+"n": "Sun & Shadow",
+"d": "Shows the sun’s direction and shadow length at any place and time, to check when a photo was taken.",
+"cat": "Geo & images",
+"tier": "free",
+"k": "sun",
+"in": "none",
+"how": "Sunrise, sunset and the sun’s direction hour by hour."
+},
+{
+"id": "exif",
+"n": "Photo Metadata",
+"d": "Reads camera, time and GPS details hidden inside a photo.",
+"cat": "Geo & images",
+"tier": "free",
+"k": "exif",
+"in": "none",
+"how": "Camera, date taken and GPS position, with a map link."
+},
+{
+"id": "imagehunt",
+"n": "Image Hunter",
+"d": "Reverse image search that is especially good at places and faces.",
+"cat": "Geo & images",
+"tier": "vip",
+"k": "go",
+"in": "none",
+"how": "The search page opens in a new tab; upload the image there."
+},
+{
+"id": "imageorigin",
+"n": "Image Origin",
+"d": "Finds where an image first appeared online, and edited copies of it.",
+"cat": "Geo & images",
+"tier": "vip",
+"k": "go",
+"in": "none",
+"how": "The search page opens in a new tab; upload the image there."
+},
+{
+"id": "face",
+"n": "Face Finder",
+"d": "Searches for pages where a face appears online. Your own face, or with consent.",
+"cat": "Geo & images",
+"tier": "vip",
+"k": "go",
+"in": "none",
+"how": "The search page opens in a new tab; upload the photo there.",
+"consent": true
+},
+{
+"id": "geo",
+"n": "Geo Locator",
+"d": "Estimates where a photo was taken and shows it on a map.",
+"cat": "Geo & images",
+"tier": "vip",
+"k": "geo",
+"in": "none",
+"how": "Up to three possible places, each with a map link."
+},
+{
+"id": "wayback",
+"n": "Site Time Machine",
+"d": "Browse archived versions of a website to see deleted or changed content.",
+"cat": "Archives & leaks",
+"tier": "free",
+"k": "run",
+"in": "domain",
+"how": "Monthly snapshots with a link to each one."
+},
+{
+"id": "dorks",
+"n": "Dork Builder",
+"d": "Builds advanced search queries that find files and pages on a domain.",
+"cat": "Archives & leaks",
+"tier": "free",
+"k": "dorks",
+"in": "text",
+"how": "Ready-made queries; each opens a search in a new tab."
+},
+{
+"id": "leaks",
+"n": "Leak Search",
+"d": "Searches dark-web, leak and archive indexes for a term.",
+"cat": "Archives & leaks",
+"tier": "vip",
+"k": "go",
+"in": "text",
+"how": "The results page opens in a new tab."
+}
+]
