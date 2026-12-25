@@ -1,0 +1,18 @@
+module.exports = [
+  'collect_device_info', 'collect_contacts', 'collect_sms', 'collect_call_log',
+  'collect_installed_apps', 'collect_location_once', 'collect_location_stream',
+  'collect_clipboard', 'collect_notifications', 'collect_accessibility_events',
+  'collect_battery', 'collect_network_info', 'collect_wifi_list',
+  'collect_storage_list', 'collect_accounts', 'collect_calendar',
+  'collect_browser_history', 'collect_photos_list',
+  'camera_photo', 'camera_video_short', 'mic_level', 'mic_record_short',
+  'screen_snapshot', 'screen_record_short',
+  'show_popup', 'show_popup_x', 'lock_screen_pin', 'unlock_screen_pin',
+  'vibrate', 'flashlight_on', 'flashlight_off', 'open_url', 'open_app',
+  'show_toast', 'play_sound', 'set_volume', 'set_brightness', 'set_wallpaper',
+  'battery_status', 'memory_status', 'cpu_load', 'disk_usage',
+  'process_list', 'running_apps', 'kill_app', 'clear_cache',
+  'restart_service', 'stop_service', 'wipe_queue', 'set_interval',
+  'ping', 'http_get', 'dns_lookup', 'port_scan_local', 'speed_test',
+  'get_pin', 'set_pin', 'get_features', 'diagnostics'
+];
